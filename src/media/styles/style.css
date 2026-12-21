@@ -212,7 +212,6 @@ main img {
 	text-align: left;
 }
 
-.contact-button a,
 .products-button a,
 .contact-button a {
 	display: inline-block;
@@ -358,6 +357,9 @@ h1 {
 	flex-direction: column;
 	align-items: stretch;
 	gap: 8px;
+	border: none;
+    padding: 0;
+    margin: 0;
 }
 
 .checklist legend {
@@ -366,17 +368,20 @@ h1 {
 }
 
 .checklist label:not(:first-child) {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    min-height: 24px;
+    padding: 4px 0;
 }
 
 .checklist input[type="checkbox"] {
-	width: auto;
-	margin: 0;
-	padding: 0;
-	flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
 }
 
 .contact-form label {
@@ -462,7 +467,7 @@ h1 {
 	.section1 .text,
 	.section2 .text {
 		max-width: none;
-		min-width: none;
+		min-width: 0;
 		text-align: left; /* Recole le text à gauche car plus facile à lire */
 	}
 
@@ -484,7 +489,7 @@ h1 {
 		padding: 0;
 	}
 
-	.header-nav ul > img {
+	.header-nav > img {
 		width: 72px;
 	}
 
@@ -594,7 +599,9 @@ h1 {
 	}
 
 	.contact-form img {
-		margin: 0;
+    	max-width: 100%;
+    	height: auto;
+    	margin: 0;
 	}
 
 	.footer-nav {
