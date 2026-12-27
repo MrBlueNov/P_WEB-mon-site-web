@@ -38,10 +38,10 @@ ul {
 	font-weight: bold;
 }
 
-.header-nav a:active {
-	background-color: white;
-	color: black;
-	border: 2px solid black;
+.header-nav a:not(.brand-link):active {
+    background-color: white;
+    color: black;
+    border: 2px solid black;
 }
 
 .header-nav a.active {
@@ -66,6 +66,18 @@ header nav {
 	align-items: center;
 	gap: 25px;
 }
+
+.header-nav .brand-link {
+    display: block;
+    border: none;
+    padding: 0;
+    background-color: transparent;
+}
+
+.brand-link img {
+    display: block;
+}
+
 .header-nav ul > li {
 	text-align: center;
 	padding: 20px;
@@ -132,39 +144,56 @@ header nav {
 }
 
 /* PARTIE POUR LE MAIN */
-/* Partie d'image de titre et texte de titre */
-.title {
-	position: relative;
-	text-align: left;
-	color: white;
-}
-.title-content {
-	position: absolute;
-	bottom: 50%;
-	top: 50%;
-	left: 20px;
-	z-index: 2;
+/* Bannière de la page d'accueil */
+
+.home-main {
+    margin-top: 0;
+    padding: 0;
 }
 
-.filter {
-	position: absolute;
-	inset: 0;
-	background: rgba(0, 0, 0, 0.5);
-	z-index: 1;
+.title {
+    position: relative;
+    width: 100%;
+    color: white;
+    text-align: left;
+}
+
+.title-content {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .title-content h1 {
-	font-size: 70px;
+    font-size: 70px;
+    margin: 0;
 }
+
 .title-content p {
-	font-size: 20px;
-	margin-bottom: 20px;
+    font-size: 20px;
+    margin: 0;
 }
+
+.filter {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
 .title img {
-	display: block;
-	width: 100%;
-	height: 500px;
-	object-fit: cover;
+    display: block;
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 0;
 }
 
 /* Corp principale de index */
@@ -447,7 +476,7 @@ h1 {
 	margin-bottom: 10px;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 950px) {
 	.section1,
 	.section2 {
 		width: 100%;
@@ -488,6 +517,10 @@ h1 {
 		margin: 0;
 		padding: 0;
 	}
+
+	.home-main > section {
+        width: calc(100% - 32px);
+    }
 
 	.header-nav > img {
 		width: 72px;
@@ -588,6 +621,12 @@ h1 {
 		width: 100%;
 	}
 
+	.contact-form {
+    width: 100%;
+    max-width: 540px;
+    padding: 16px;
+	}
+
 	.address,
 	.address > div {
 		width: 100%;
@@ -619,4 +658,26 @@ h1 {
 		padding: 6px;
 		text-align: center;
 	}
+}
+
+.section1,
+.section2 {
+    max-width: calc(100% - 32px);
+}
+
+.section1 > img,
+.section2 > img {
+    height: auto;
+}
+
+@media screen and (min-width: 901px) {
+    .section1 > img,
+    .section2 > img {
+        max-width: 45%;
+    }
+
+    .section1 .text,
+    .section2 .text {
+        min-width: 0;
+    }
 }
